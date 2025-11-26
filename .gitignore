@@ -54,4 +54,8 @@ test_summary.txt
 # Kubernetes
 *.kubeconfig
 
+# Archives
+*.tar
+*.tar.gz
+
 

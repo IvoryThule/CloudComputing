@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: webapp_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: webapp_db
+      MYSQL_USER: webapp_user
+      MYSQL_PASSWORD: webapp_password
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - webapp_network
+
+  webapp:
+    build: .
+    container_name: webapp
+    environment:
+      DB_HOST: db
+      DB_USER: webapp_user
+      DB_PASSWORD: webapp_password
+      DB_NAME: webapp_db
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - webapp_network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+networks:
+  webapp_network:
+    driver: bridge
+
+

@@ -5,7 +5,7 @@ setlocal enabledelayedexpansion
 
 REM 配置变量（请根据实际情况修改）
 set REGISTRY=swr.cn-east-3.myhuaweicloud.com
-set NAMESPACE=your-namespace
+set NAMESPACE=ivorythule
 set IMAGE_NAME=webapp
 set VERSION=%1
 if "%VERSION%"=="" set VERSION=latest

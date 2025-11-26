@@ -46,22 +46,22 @@ docker login swr.cn-east-3.myhuaweicloud.com
 # 输入用户名和密码（在SWR控制台获取）
 
 # 打标签（替换为你的组织名）
-docker tag webapp:latest swr.cn-east-3.myhuaweicloud.com/your-org/webapp:v1.0
+docker tag webapp:latest swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:v1.0
 
 # 推送镜像
-docker push swr.cn-east-3.myhuaweicloud.com/your-org/webapp:v1.0
+docker push swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:v1.0
 ```
 
 其他云平台：
-- 阿里云ACR: `registry.cn-hangzhou.aliyuncs.com/your-namespace/webapp:v1.0`
-- 腾讯云CCR: `ccr.ccs.tencentyun.com/your-namespace/webapp:v1.0`
+- 阿里云ACR: `registry.cn-hangzhou.aliyuncs.com/ivorythule/webapp:v1.0`
+- 腾讯云CCR: `ccr.ccs.tencentyun.com/ivorythule/webapp:v1.0`
 
 ### 2.3 更新部署文件
 
 编辑 `k8s/webapp-deployment.yaml`，更新镜像地址：
 
 ```yaml
-image: swr.cn-east-3.myhuaweicloud.com/your-org/webapp:v1.0
+image: swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:v1.0
 imagePullPolicy: Always  # 或 IfNotPresent
 ```
 
@@ -292,10 +292,10 @@ kubectl edit hpa webapp-hpa -n webapp
 docker build -t webapp:v1.1 .
 
 # 推送新镜像
-docker push swr.cn-east-3.myhuaweicloud.com/your-org/webapp:v1.1
+docker push swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:v1.1
 
 # 更新部署
-kubectl set image deployment/webapp webapp=swr.cn-east-3.myhuaweicloud.com/your-org/webapp:v1.1 -n webapp
+kubectl set image deployment/webapp webapp=swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:v1.1 -n webapp
 
 # 查看滚动更新状态
 kubectl rollout status deployment/webapp -n webapp

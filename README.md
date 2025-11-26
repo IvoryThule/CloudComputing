@@ -135,10 +135,10 @@ docker run -d \
 docker login swr.cn-east-3.myhuaweicloud.com
 
 # 打标签
-docker tag webapp:latest swr.cn-east-3.myhuaweicloud.com/your-namespace/webapp:latest
+docker tag webapp:latest swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:latest
 
 # 推送镜像
-docker push swr.cn-east-3.myhuaweicloud.com/your-namespace/webapp:latest
+docker push swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:latest
 ```
 
 #### 2. 修改配置
@@ -146,7 +146,7 @@ docker push swr.cn-east-3.myhuaweicloud.com/your-namespace/webapp:latest
 编辑 `k8s/webapp-deployment.yaml`，更新镜像地址：
 
 ```yaml
-image: swr.cn-east-3.myhuaweicloud.com/your-namespace/webapp:latest
+image: swr.cn-east-3.myhuaweicloud.com/ivorythule/webapp:latest
 ```
 
 #### 3. 部署到Kubernetes

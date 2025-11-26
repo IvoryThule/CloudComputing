@@ -4,7 +4,7 @@ REM Docker镜像构建和推送脚本 (Windows版本)
 setlocal enabledelayedexpansion
 
 REM 配置变量（请根据实际情况修改）
-set REGISTRY=swr.cn-north-4.myhuaweicloud.com
+set REGISTRY=swr.cn-east-3.myhuaweicloud.com
 set NAMESPACE=your-namespace
 set IMAGE_NAME=webapp
 set VERSION=%1

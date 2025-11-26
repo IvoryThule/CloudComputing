@@ -4,7 +4,7 @@
 set -e
 
 # 配置变量（请根据实际情况修改）
-REGISTRY="swr.cn-north-4.myhuaweicloud.com"
+REGISTRY="swr.cn-east-3.myhuaweicloud.com"
 NAMESPACE="your-namespace"
 IMAGE_NAME="webapp"
 VERSION=${1:-latest}
